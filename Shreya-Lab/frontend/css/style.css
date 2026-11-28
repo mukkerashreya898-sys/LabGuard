@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  }
+
+body {
+font-family: Arial, sans-serif;
+background: #f4f6f9;
+color: #222;
+}
+
+.login-container {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.login-card {
+width: 420px;
+padding: 35px;
+background: white;
+border-radius: 12px;
+box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+text-align: center;
+font-size: 48px;
+}
+
+h1 {
+text-align: center;
+margin-top: 10px;
+}
+
+.subtitle {
+text-align: center;
+color: #777;
+margin: 8px 0 25px;
+}
+
+.role-selector {
+display: flex;
+gap: 10px;
+margin-bottom: 25px;
+}
+
+.role-btn {
+flex: 1;
+padding: 12px;
+border: 1px solid #ddd;
+background: white;
+border-radius: 6px;
+cursor: pointer;
+}
+
+.role-btn.active {
+background: #222;
+color: white;
+}
+
+label {
+display: block;
+margin: 12px 0 6px;
+font-weight: bold;
+}
+
+input {
+width: 100%;
+padding: 12px;
+border: 1px solid #ccc;
+border-radius: 6px;
+font-size: 15px;
+}
+
+.login-btn {
+width: 100%;
+margin-top: 22px;
+padding: 13px;
+border: none;
+border-radius: 6px;
+background: #222;
+color: white;
+font-size: 16px;
+cursor: pointer;
+}
+
+.message {
+margin-top: 15px;
+text-align: center;
+font-weight: bold;
+}
+
+.message.error {
+color: #c62828;
+}
+
+.message.success {
+color: #2e7d32;
+}
+
+.demo-info {
+margin-top: 25px;
+padding: 15px;
+background: #f5f5f5;
+border-radius: 6px;
+font-size: 13px;
+}

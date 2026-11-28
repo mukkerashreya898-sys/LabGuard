@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>LabGuard - Admin Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+    body {
+        padding: 30px;
+    }
+
+    .dashboard {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        text-align: left;
+    }
+
+    .logout-btn {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        background: #c62828;
+        color: white;
+        cursor: pointer;
+    }
+
+    .summary {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .summary-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0,0,0,.08);
+    }
+
+    .summary-card h3 {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .summary-card p {
+        font-size: 28px;
+        font-weight: bold;
+        margin-top: 8px;
+    }
+
+    .systems {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .system-card {
+        background: white;
+        padding: 22px;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0,0,0,.08);
+        border-left: 6px solid #999;
+    }
+
+    .system-card.active {
+        border-left-color: #2e7d32;
+    }
+
+    .system-card.locked {
+        border-left-color: #c62828;
+    }
+
+    .system-card.free {
+        border-left-color: #1976d2;
+    }
+
+    .system-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .status {
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .status.ACTIVE {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .status.FREE {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+
+    .status.LOCKED {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .system-info {
+        margin-top: 15px;
+        line-height: 1.8;
+    }
+
+    .action-btn {
+        margin-top: 15px;
+        padding: 9px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .lock-btn {
+        background: #c62828;
+        color: white;
+    }
+
+    .unlock-btn {
+        background: #2e7d32;
+        color: white;
+    }
+
+    .refresh {
+        margin-bottom: 20px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    @media(max-width: 700px) {
+
+        .summary {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .systems {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+
+<div class="header">
+
+    <div>
+        <h1>🛡️ LabGuard</h1>
+        <p>Admin Monitoring Dashboard</p>
+    </div>
+
+    <button
+        class="logout-btn"
+        onclick="logoutAdmin()">
+        Logout
+    </button>
+
+</div>
+
+
+<div class="summary">
+
+    <div class="summary-card">
+        <h3>Total Systems</h3>
+        <p id="totalSystems">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Active</h3>
+        <p id="activeSystems">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Free</h3>
+        <p id="freeSystems">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Locked</h3>
+        <p id="lockedSystems">0</p>
+    </div>
+
+</div>
+
+
+<button
+    class="refresh"
+    onclick="loadDashboard()">
+    🔄 Refresh Dashboard
+</button>
+
+
+<div id="systems" class="systems"></div>
+
+
+</div>
+
+<script src="js/admin.js"></script>
+
+</body>
+
+</html>

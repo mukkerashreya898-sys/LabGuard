@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabGuard - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+
+<div class="login-card">
+
+    <div class="logo">
+        🛡️
+    </div>
+
+    <h1>LabGuard</h1>
+    <p class="subtitle">Computer Lab Monitoring System</p>
+
+    <div class="role-selector">
+        <button id="studentRole" class="role-btn active"
+                onclick="selectRole('student')">
+            Student
+        </button>
+
+        <button id="adminRole" class="role-btn"
+                onclick="selectRole('admin')">
+            Admin
+        </button>
+    </div>
+
+    <form id="loginForm">
+
+        <label>Username</label>
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+            required
+        >
+
+        <label>Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required
+        >
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <div id="message" class="message"></div>
+
+    <div class="demo-info">
+        <strong>Demo Credentials</strong>
+
+        <p>Student: <b>shreya</b> / <b>student123</b></p>
+        <p>Admin: <b>admin</b> / <b>admin123</b></p>
+    </div>
+
+</div>
+
+
+</div>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>
